@@ -1,0 +1,24 @@
+openapi: 3.0.3
+info:
+  title: eBay Order Scraper API
+  version: 1.0.0
+servers:
+  - url: http://localhost:4001
+paths:
+  /health:
+    get:
+      summary: Health check (public)
+      responses:
+        "200":
+          description: OK
+  /api/buyer-accounts:
+    get:
+      summary: List buyer accounts (extension uses this)
+    post:
+      summary: Create buyer account
+  /api/orders/claim:
+    post:
+      summary: Claim pending orders for scraping (extension uses this)
+  /api/orders/{orderId}/report:
+    post:
+      summary: Report scraped data (extension uses this)
